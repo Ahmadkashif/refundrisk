@@ -1,0 +1,321 @@
+{
+ "run_date": "2026-12-31",
+ "test_months": [
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "all": {
+  "flights": 5922033,
+  "events": 221503,
+  "rate": 0.03740320258262661,
+  "weeks": 44,
+  "models": {
+   "month-ahead": {
+    "brier": 0.03548396908525156,
+    "gain_vs_season": 0.012052537952092823,
+    "gain_95": [
+     0.008163336313693027,
+     0.015657934694370396
+    ],
+    "recall_top5pct": 0.1537631544493754,
+    "mean_forecast": 0.02823822759091854
+   },
+   "day-ahead": {
+    "brier": 0.03441050660538883,
+    "gain_vs_season": 0.04193996486411855,
+    "gain_95": [
+     0.019407105680885266,
+     0.06859182781390628
+    ],
+    "recall_top5pct": 0.2313196660993305,
+    "mean_forecast": 0.03054088167846203
+   },
+   "base_season": {
+    "brier": 0.03591685838404521,
+    "gain_vs_season": 0.0,
+    "gain_95": [
+     0.0,
+     0.0
+    ],
+    "recall_top5pct": 0.0693624917044013,
+    "mean_forecast": 0.030959147959947586
+   },
+   "base_route": {
+    "brier": 0.035708339440796794,
+    "gain_vs_season": 0.005805600841220615,
+    "gain_95": [
+     -0.0004909911214171613,
+     0.01086620708291665
+    ],
+    "recall_top5pct": 0.10486991146846769,
+    "mean_forecast": 0.03434038162231445
+   },
+   "base_yesterday": {
+    "brier": 0.03550485304196427,
+    "gain_vs_season": 0.011471085184442509,
+    "gain_95": [
+     -0.005602955298989737,
+     0.033249090822328804
+    ],
+    "recall_top5pct": 0.17005187288659748,
+    "mean_forecast": 0.0315885953605175
+   },
+   "base_yesterday_airline_airport": {
+    "brier": 0.03538001973996689,
+    "gain_vs_season": 0.014946703810731599,
+    "gain_95": [
+     -0.01355678947325798,
+     0.052443665932052234
+    ],
+    "recall_top5pct": 0.2044893297156246,
+    "mean_forecast": 0.029677946120500565
+   }
+  },
+  "best_baseline": "base_yesterday_airline_airport",
+  "day_ahead_vs_best_baseline": [
+   0.027402843234789254,
+   0.014651192680093716,
+   0.03716818499718413
+  ],
+  "calibration": {
+   "month-ahead": [
+    {
+     "from": 0,
+     "to": 0.01,
+     "flights": 132114,
+     "forecast": 0.009204886853694916,
+     "observed": 0.008303434912272735
+    },
+    {
+     "from": 0.01,
+     "to": 0.02,
+     "flights": 2281819,
+     "forecast": 0.015075587667524815,
+     "observed": 0.01746238417683436
+    },
+    {
+     "from": 0.02,
+     "to": 0.04,
+     "flights": 2392176,
+     "forecast": 0.028193436563014984,
+     "observed": 0.037947040685969595
+    },
+    {
+     "from": 0.04,
+     "to": 0.08,
+     "flights": 1005750,
+     "forecast": 0.05338205397129059,
+     "observed": 0.07403728560775541
+    },
+    {
+     "from": 0.08,
+     "to": 0.16,
+     "flights": 110001,
+     "forecast": 0.09500367939472198,
+     "observed": 0.13898964554867682
+    },
+    {
+     "from": 0.16,
+     "to": 0.32,
+     "flights": 173,
+     "forecast": 0.1658473163843155,
+     "observed": 0.18497109826589594
+    }
+   ],
+   "day-ahead": [
+    {
+     "from": 0,
+     "to": 0.01,
+     "flights": 479391,
+     "forecast": 0.008794725872576237,
+     "observed": 0.006998462632798697
+    },
+    {
+     "from": 0.01,
+     "to": 0.02,
+     "flights": 2429508,
+     "forecast": 0.014594591222703457,
+     "observed": 0.015362369664969204
+    },
+    {
+     "from": 0.02,
+     "to": 0.04,
+     "flights": 1826062,
+     "forecast": 0.027775611728429794,
+     "observed": 0.035176790273276595
+    },
+    {
+     "from": 0.04,
+     "to": 0.08,
+     "flights": 843146,
+     "forecast": 0.054797593504190445,
+     "observed": 0.07150600251913666
+    },
+    {
+     "from": 0.08,
+     "to": 0.16,
+     "flights": 279599,
+     "forecast": 0.10610250383615494,
+     "observed": 0.13259704076194836
+    },
+    {
+     "from": 0.16,
+     "to": 0.32,
+     "flights": 59702,
+     "forecast": 0.21792051196098328,
+     "observed": 0.29576898596361934
+    },
+    {
+     "from": 0.32,
+     "to": 1,
+     "flights": 4625,
+     "forecast": 0.3441137969493866,
+     "observed": 0.33902702702702703
+    }
+   ]
+  }
+ },
+ "monthly": [
+  {
+   "month": "2026-01",
+   "flights": 544003,
+   "rate": 0.06428641018523795,
+   "month-ahead": 0.060393865080283826,
+   "day-ahead": 0.053635592521550396,
+   "base_season": 0.06051173090095489,
+   "base_yesterday_airline_airport": 0.05290876978596679
+  },
+  {
+   "month": "2026-02",
+   "flights": 515037,
+   "rate": 0.036358552880666827,
+   "month-ahead": 0.034856801991269726,
+   "day-ahead": 0.03294236784773673,
+   "base_season": 0.03516674800563735,
+   "base_yesterday_airline_airport": 0.03468416336037412
+  },
+  {
+   "month": "2026-03",
+   "flights": 612101,
+   "rate": 0.05145229300393236,
+   "month-ahead": 0.048897011935951425,
+   "day-ahead": 0.047319560309277864,
+   "base_season": 0.04946685823753187,
+   "base_yesterday_airline_airport": 0.04893521096888285
+  },
+  {
+   "month": "2026-04",
+   "flights": 597919,
+   "rate": 0.021805629190575982,
+   "month-ahead": 0.021189963199132585,
+   "day-ahead": 0.02105583428600158,
+   "base_season": 0.021343028153939077,
+   "base_yesterday_airline_airport": 0.02144245318937271
+  },
+  {
+   "month": "2026-05",
+   "flights": 611735,
+   "rate": 0.023750480191586227,
+   "month-ahead": 0.02302940703780983,
+   "day-ahead": 0.02289235605683169,
+   "base_season": 0.02320292151182439,
+   "base_yesterday_airline_airport": 0.02349699522335744
+  },
+  {
+   "month": "2026-06",
+   "flights": 607576,
+   "rate": 0.03784711706848197,
+   "month-ahead": 0.03569783733953057,
+   "day-ahead": 0.03556081454535606,
+   "base_season": 0.03641506448528746,
+   "base_yesterday_airline_airport": 0.03710417276659236
+  },
+  {
+   "month": "2026-07",
+   "flights": 631970,
+   "rate": 0.05330949253920281,
+   "month-ahead": 0.0492352885331587,
+   "day-ahead": 0.049092298636345094,
+   "base_season": 0.050467681771887936,
+   "base_yesterday_airline_airport": 0.051174156518558424
+  },
+  {
+   "month": "2026-08",
+   "flights": 608389,
+   "rate": 0.043947211405860394,
+   "month-ahead": 0.04139136049102032,
+   "day-ahead": 0.04079291297453154,
+   "base_season": 0.04212079133220907,
+   "base_yesterday_airline_airport": 0.041881895524603696
+  },
+  {
+   "month": "2026-09",
+   "flights": 570266,
+   "rate": 0.025545973282643537,
+   "month-ahead": 0.024712822235665424,
+   "day-ahead": 0.02468495812405996,
+   "base_season": 0.024937592972605997,
+   "base_yesterday_airline_airport": 0.025541171152953027
+  },
+  {
+   "month": "2026-10",
+   "flights": 623037,
+   "rate": 0.017260612130579726,
+   "month-ahead": 0.016954463926748303,
+   "day-ahead": 0.016936226628162014,
+   "base_season": 0.016965379025431545,
+   "base_yesterday_airline_airport": 0.01733047761620141
+  }
+ ],
+ "exposure": {
+  "months": [
+   "2026-01",
+   "2026-09"
+  ],
+  "fare_quarter": "2025Q2",
+  "route_weeks": 230071,
+  "real_dollars": 5388786365.380214,
+  "fare_source_share": {
+   "national median": 0.004667487954321913,
+   "airport pair": 0.5623450178109212,
+   "distance band": 0.06945032606176717,
+   "city pair": 0.36353716817298976
+  },
+  "models": {
+   "month-ahead": {
+    "total_dollars": 4008610258.1254463,
+    "route_week_mae": 21625.893357492558,
+    "network_day_mae": 12332748.900348812
+   },
+   "day-ahead": {
+    "total_dollars": 4437579092.628325,
+    "route_week_mae": 19401.79006893482,
+    "network_day_mae": 10677753.57813231
+   },
+   "base_season": {
+    "total_dollars": 4728919504.403266,
+    "route_week_mae": 23786.035843818092,
+    "network_day_mae": 12875242.079808086
+   },
+   "base_route": {
+    "total_dollars": 4774933535.771271,
+    "route_week_mae": 22677.98142909991,
+    "network_day_mae": 13238736.528527027
+   },
+   "base_yesterday_airline_airport": {
+    "total_dollars": 4451703895.403736,
+    "route_week_mae": 19249.906795017432,
+    "network_day_mae": 12026014.409458006
+   }
+  }
+ },
+ "days": 273
+}
