@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>refundrisk</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#1d2430;--soft:#5b6472;--line:#dcd9cc;--fc:#1f6fb5;--real:#d9480f;--wash:#f1eee2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.mono,table,button,.tip,svg text,.key{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+header{border-bottom:3px solid var(--ink);padding-bottom:18px}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.1;margin:6px 0 12px;font-weight:600;max-width:18em;text-wrap:balance}
+h2{font-size:23px;margin:46px 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:40em}
+.soft{color:var(--soft)}
+.mark{font-size:14px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0}
+.facts div+div{border-left:1px solid var(--line);padding-left:16px}
+.facts b{display:block;font-size:clamp(24px,4vw,34px);line-height:1.15;font-weight:600}
+.facts span{font-size:14px;color:var(--soft);display:block}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--soft);margin:10px 0}
+.key i{display:inline-block;width:14px;height:10px;margin-right:7px;border-radius:2px}
+.key i.l{height:3px;vertical-align:middle}
+.key i.t{width:3px;height:14px;vertical-align:middle}
+.plot{position:relative}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-size:12px;fill:var(--soft)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:4px;white-space:pre;opacity:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+button{border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;padding:9px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;min-height:44px}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.sum{padding:12px 0;min-height:3.6em}
+.row{display:grid;grid-template-columns:92px 1fr 84px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.row .r{font-size:15px}
+.row small{display:block;font-size:12px;color:var(--soft)}
+.track{position:relative;height:16px}
+.track i{position:absolute;left:0;top:2px;height:12px;background:var(--fc);border-radius:0 4px 4px 0}
+.track u{position:absolute;top:-2px;height:20px;width:3px;background:var(--real);box-shadow:0 0 0 2px var(--paper)}
+.row .d{text-align:right;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two>*{min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+th,td{text-align:right;padding:8px 0 8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:400;color:var(--soft);vertical-align:bottom}
+tr.us td{font-weight:700}
+footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:14px;font-size:14px;color:var(--soft)}
+footer p{max-width:52em}
+@media(max-width:700px){main{padding:18px 16px 40px}.two{grid-template-columns:1fr;gap:0}.row{grid-template-columns:78px 1fr 70px;gap:9px}
+.facts b{font-size:22px}.facts div{padding:12px 8px 12px 0}.facts div+div{padding-left:9px}.facts span{font-size:12.5px;line-height:1.35}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mark mono">refundrisk</div>
+<h1>Which flights will owe passengers their money back tomorrow?</h1>
+<p>In the US, if a domestic flight is cancelled or lands three or more hours late, passengers who turn down the alternative are owed their fare. This tool gives each scheduled flight a chance of that happening, then adds up the fares at stake by route and day.</p>
+</header>
+<section class="facts" id="facts"></section>
+
+<section>
+<h2>Every day it was tested on</h2>
+<p class="soft">Flights cancelled, three hours late or never delivered to their airport, each day of January to September 2026. The forecast was made the evening before, by a model that had never seen that month. It sees yesterday's flights and not the weather, so it misses the first day of a storm.</p>
+<div class="key"><span><i style="background:var(--real)"></i>What happened</span><span><i class="l" style="background:var(--fc)"></i>Forecast the evening before</span></div>
+<div class="plot" id="year"></div>
+</section>
+
+<section>
+<h2>What one stormy day does to the next</h2>
+<p class="soft" id="weeknote"></p>
+<div class="tabs" id="tabs"><button type="button">After a calm day</button><button type="button">After a storm in Chicago</button></div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div id="routes"></div>
+</section>
+
+<section class="two">
+<div>
+<h2>When it says 10%, is it 10%?</h2>
+<p class="soft">Flights grouped by forecast chance. Dots on the diagonal are honest forecasts.</p>
+<div class="plot" id="cal"></div>
+</div>
+<div>
+<h2>Against simple guesses</h2>
+<p class="soft">Error removed compared with using the usual rate for that calendar month. Caught: share of all bad flights inside the 5% flagged as riskiest.</p>
+<div class="scroll"><table id="scores"></table></div>
+<p class="soft" id="cash"></p>
+</div>
+</section>
+
+<footer id="foot"></footer>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en-US'),pct=(x,d=0)=>(100*x).toFixed(d)+'%';
+const money=n=>n>=1e4&&n<1e5?'$'+(n/1e3).toFixed(1)+'K':n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);
+const A=D.results.all,M=A.models,DA=M['day-ahead'],X=D.results.exposure;
+const dstr=(s,o)=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',Object.assign({timeZone:'UTC'},o));
+$('facts').innerHTML=[[pct(DA.recall_top5pct),'of bad flights sat in the 5% it flagged'],[pct(DA.gain_vs_season,1),'less error than the usual monthly rate'],[(A.flights/1e6).toFixed(1)+'M','real flights in the test']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+function year(){
+ const el=$('year'),W=el.clientWidth,H=260,L=44,B=24,T=10,n=D.days.length,top=Math.max(...D.days.map(d=>Math.max(d[2],d[3])));
+ const max=Math.ceil(top/2000)*2000,x=i=>L+(W-L)*(i+.5)/n,y=v=>T+(H-T-B)*(1-v/max),w=Math.max(1,(W-L)/n-.6);
+ let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Daily refund triggers, forecast and actual">`;
+ for(let v=0;v<=max;v+=max/4)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#dcd9cc"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ D.days.forEach((d,i)=>{s+=`<rect x="${x(i)-w/2}" y="${y(d[2])}" width="${w}" height="${y(0)-y(d[2])}" fill="#d9480f" opacity=".8"/>`;
+  if(d[0].endsWith('-01')&&(W>560||+d[0].slice(5,7)%2))s+=`<text x="${x(i)}" y="${H-5}">${dstr(d[0],{month:'short'})}</text>`});
+ s+=`<path d="${D.days.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[3]).toFixed(1)).join('')}" fill="none" stroke="#fbfaf5" stroke-width="4"/>`;
+ s+=`<path d="${D.days.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[3]).toFixed(1)).join('')}" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-linejoin="round"/><line id="cross" y1="${T}" y2="${H-B}" stroke="#1d2430" opacity="0"/></svg><div class="tip"></div>`;
+ el.innerHTML=s;const tip=el.querySelector('.tip'),cr=el.querySelector('#cross');
+ el.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/(W-L)*n))),d=D.days[i];
+  tip.textContent=`${dstr(d[0],{weekday:'short',month:'short',day:'numeric'})}\nhappened ${fmt(d[2])}\nforecast ${fmt(d[3])}\nof ${fmt(d[1])} flights`;
+  tip.style.opacity=1;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)+(x(i)>W/2?-tip.offsetWidth-10:10)))+'px';cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',.5)};
+ el.onpointerleave=()=>{tip.style.opacity=0;cr.setAttribute('opacity',0)};
+}
+function cal(){
+ const el=$('cal'),W=el.clientWidth,H=280,L=44,B=40,T=10,c=A.calibration['day-ahead'],m=Math.ceil(10*Math.max(...c.map(b=>Math.max(b.forecast,b.observed))))/10;
+ const x=v=>L+(W-L-14)*v/m,y=v=>T+(H-T-B)*(1-v/m);
+ let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Forecast chance against observed share">`;
+ for(let i=0;i<=m*10+.01;i+=2){const v=i/10;s+=`<line x1="${L}" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="#dcd9cc"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${pct(v)}</text><text x="${x(v)}" y="${H-B+18}" text-anchor="middle">${pct(v)}</text>`}
+ s+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(m)}" y2="${y(m)}" stroke="#5b6472" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${(L+W)/2}" y="${H-4}" text-anchor="middle">forecast chance</text>`;
+ c.forEach((b,i)=>s+=`<circle data-i="${i}" cx="${x(b.forecast)}" cy="${y(b.observed)}" r="6" fill="#1f6fb5" stroke="#fbfaf5" stroke-width="2"/>`);
+ el.innerHTML=s+'</svg><div class="tip"></div>';const tip=el.querySelector('.tip');
+ el.onpointermove=e=>{const r=el.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let k=0,bd=1e9;c.forEach((b,i)=>{const q=(x(b.forecast)-px)**2+(y(b.observed)-py)**2;if(q<bd){bd=q;k=i}});const b=c[k];
+  tip.textContent=`forecast ${pct(b.forecast,1)}\nhappened ${pct(b.observed,1)}\n${fmt(b.flights)} flights`;tip.style.opacity=1;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(b.forecast)+(x(b.forecast)>W/2?-tip.offsetWidth-12:12)))+'px';tip.style.top=Math.max(0,y(b.observed)-30)+'px'};
+ el.onpointerleave=()=>tip.style.opacity=0;
+}
+const V=D.routes.slice(0,12),scale=Math.max(...V.map(r=>Math.max(r[4],r[6])));
+function day(i){
+ [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const n=D.routes.reduce((a,r)=>a+r[2],0),e=D.routes.reduce((a,r)=>a+r[3+2*i],0),m=D.routes.reduce((a,r)=>a+r[4+2*i],0);
+ $('sum').innerHTML=`Forecast for the ${n} made-up flights: <b>${e.toFixed(1)}</b> bad flights and <b>${money(m)}</b> in fares at stake.`;
+ $('routes').innerHTML=V.map(r=>`<div class="row"><div class="r mono">${r[0]}-${r[1]}<small>${r[2]} flights</small></div><div class="track" title="${r[3+2*i].toFixed(2)} bad flights expected"><i style="width:${100*r[4+2*i]/scale}%"></i></div><div class="d mono">${money(r[4+2*i])}</div></div>`).join('');
+}
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>day(i));
+$('weeknote').textContent='This schedule is made up: ten routes, both ways, six flights a day. So is the day before it. The forecast uses the real learned rates for these airports. The 12 routes with the most fare money at stake are shown.';
+const names={'day-ahead':'refundrisk, evening before','month-ahead':'refundrisk, month ahead',base_yesterday_airline_airport:"Yesterday's rate, same airline and airport",base_yesterday:"Yesterday's national rate",base_route:"Route's past rate",base_season:'Usual rate for the month'};
+$('scores').innerHTML='<tr><th>Forecast</th><th>Error removed</th><th>Caught</th></tr>'+Object.keys(names).map(k=>`<tr${k.includes('ahead')?' class="us"':''}><td>${names[k]}</td><td>${pct(M[k].gain_vs_season,1)}</td><td>${k==='base_season'||k==='base_yesterday'?'n/a':pct(M[k].recall_top5pct)}</td></tr>`).join('');
+const E=X.models,sg='base_yesterday_airline_airport';
+$('cash').textContent=`In dollars it is not a clear win. For fares at stake by route and week, January to September, the evening forecast was off by ${money(E['day-ahead'].route_week_mae)} on average, the simple guess from yesterday by ${money(E[sg].route_week_mae)}, and the usual rate by ${money(E.base_season.route_week_mae)}. Its total was ${pct(1-E['day-ahead'].total_dollars/X.real_dollars)} too low.`;
+$('foot').innerHTML=`<p>"Fares at stake" is average passengers on the route times the average published fare, if every passenger took a refund. Many accept a new flight instead, so refunds paid will be lower. It is not a refund bill.</p><p>Flight records, passenger counts and fares are US Department of Transportation data. No weather forecast is used. The refund rule is 14 CFR part 260, read on eCFR on 2026-12-30. Not legal, tax or medical advice.</p>`;
+let lastW=0;const draw=()=>{if(innerWidth!==lastW){lastW=innerWidth;year();cal()}};addEventListener('resize',draw);draw();
+day(1);
+</script>
+</body>
+</html>
